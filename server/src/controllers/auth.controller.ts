@@ -1,9 +1,10 @@
+import { Request, Response } from 'express';
 import User from '../models/User';
 import { hashPassword, comparePassword } from '../utils/hash';
 import { generateAccessToken, generateRefreshToken } from '../utils/jwt';
 import { AppError } from '../middlewares/error.middleware';
 
-export const register = async (req, res) => {
+export const register = async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -29,7 +30,7 @@ export const register = async (req, res) => {
   });
 };
 
-export const login = async (req, res) => {
+export const login = async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
